@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Mini Statement | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Recent activity</p><h1>Mini Statement</h1></div><div><a class="btn secondary" href="{{ url_for('statement_pdf') }}">Download PDF</a></div></header>
+<section class="panel statement-page"><div class="statement-summary"><div><span>Account Holder</span><strong>{{ user.name }}</strong></div><div><span>Account Number</span><strong>{{ user.account_number }}</strong></div><div><span>Available Balance</span><strong data-live-balance>₹{{ "{:,.2f}".format(user.balance) }}</strong></div></div>
+<div>{% for txn in transactions %}{% include "_transaction_row.html" %}{% else %}<div class="empty-state">No transactions</div>{% endfor %}</div></section>
+{% endblock %}

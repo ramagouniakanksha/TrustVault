@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}{{ customer.name }} | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Customer profile</p><h1>{{ customer.name }}</h1></div></header>
+<section class="profile-grid">
+  <article class="panel"><div class="profile-avatar">{{ customer.name[0] }}</div><h2>{{ customer.name }}</h2><p>{{ customer.email }}</p><p>{{ customer.phone }}</p>
+    <div class="profile-facts"><div><span>Account</span><strong>{{ customer.account_number }}</strong></div><div><span>UPI</span><strong>{{ customer.upi_id }}</strong></div><div><span>Balance</span><strong>₹{{ "{:,.2f}".format(customer.balance) }}</strong></div><div><span>Status</span><strong>{{ customer.status }}</strong></div></div>
+  </article>
+  {% if admin %}<article class="panel admin-actions">
+    <h3>Admin Actions</h3>
+    <form method="post" action="{{ url_for('admin_action') }}"><input type="hidden" name="customer_id" value="{{ customer.id }}"><input type="hidden" name="action" value="block"><button class="btn danger">Block</button></form>
+    <form method="post" action="{{ url_for('admin_action') }}"><input type="hidden" name="customer_id" value="{{ customer.id }}"><input type="hidden" name="action" value="unblock"><button class="btn primary">Unblock</button></form>
+    <form method="post" action="{{ url_for('admin_action') }}"><input type="hidden" name="customer_id" value="{{ customer.id }}"><input type="hidden" name="action" value="freeze"><button class="btn secondary">Freeze</button></form>
+    <form method="post" action="{{ url_for('admin_action') }}"><input type="hidden" name="customer_id" value="{{ customer.id }}"><input type="hidden" name="action" value="deposit"><label>Deposit Amount<input type="number" name="amount" min="1" required></label><button class="btn primary">Add Money</button></form>
+  </article>{% endif %}
+  <article class="panel"><h3>All Transactions</h3>{% for txn in transactions %}{% include "_transaction_row.html" %}{% else %}<div class="empty-state">No transactions</div>{% endfor %}</article>
+</section>
+{% endblock %}

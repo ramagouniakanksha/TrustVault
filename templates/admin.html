@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Admin | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Real-time overview</p><h1>Bank Administration</h1></div><div class="admin-search"><input id="admin-search" placeholder="Search customer or TXN ID"></div></header>
+<section class="dashboard">
+  <div class="stat-grid admin-stats">
+    <article><span>Customers</span><strong>{{ customers|length }}</strong></article><article><span>Total Bank Balance</span><strong>₹{{ "{:,.2f}".format(total_balance) }}</strong></article>
+    <article><span>Transactions Today</span><strong>{{ today_count }}</strong></article><article><span>Deposits Today</span><strong>₹{{ "{:,.2f}".format(deposits) }}</strong></article>
+    <article><span>Withdrawals Today</span><strong>₹{{ "{:,.2f}".format(withdrawals) }}</strong></article><article><span>Transfers Today</span><strong>₹{{ "{:,.2f}".format(transfers) }}</strong></article>
+  </div>
+  <div class="chart-grid"><article class="panel"><h3>2026 Year Summary</h3><div class="year-summary"><div><span>Income</span><strong>₹{{ "{:,.2f}".format(year_income) }}</strong></div><div><span>Expense</span><strong>₹{{ "{:,.2f}".format(year_expense) }}</strong></div></div></article>
+  <article class="panel"><div class="panel-head"><h3>Live Transaction Feed</h3><span class="live-dot">LIVE</span></div><div id="admin-live-feed">{% for txn in live %}<div class="txn-row"><div><strong>{{ txn.name }} · {{ txn.type }}</strong><small>{{ txn.txn_id }} · {{ txn.date }} {{ txn.time }}</small></div><strong>₹{{ "{:,.2f}".format(txn.amount) }}</strong></div>{% endfor %}</div></article></div>
+  <article class="panel table-page"><div class="panel-head"><h3>All Customers</h3><a href="{{ url_for('admin_customers') }}">Manage</a></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Account</th><th>UPI</th><th>Phone</th><th>Balance</th><th>Status</th></tr></thead><tbody>
+  {% for c in customers %}<tr><td><a href="{{ url_for('admin_customer', customer_id=c.id) }}">{{ c.name }}</a></td><td>{{ c.account_number }}</td><td>{{ c.upi_id }}</td><td>{{ c.phone }}</td><td>₹{{ "{:,.2f}".format(c.balance) }}</td><td><span class="status {{ c.status|lower }}">{{ c.status }}</span></td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Good day</p><h1>{{ user.name }}</h1></div><button class="profile-dot">{{ user.name[0] }}</button></header>
+<section class="dashboard">
+  <article class="balance-card">
+    <div><p>Total Balance</p><h2 data-live-balance>₹{{ "{:,.2f}".format(user.balance) }}</h2></div>
+    <div class="account-meta"><span>{{ user.account_number }}</span><span>{{ user.upi_id }}</span></div>
+  </article>
+  <div class="stat-grid">
+    <article><span>Today's Spend</span><strong>₹{{ "{:,.2f}".format(today_spend) }}</strong></article>
+    <article><span>This Month Income</span><strong>₹{{ "{:,.2f}".format(month_income) }}</strong></article>
+    <article><span>This Month Expense</span><strong>₹{{ "{:,.2f}".format(month_expense) }}</strong></article>
+    <article><span>Total Transactions</span><strong>{{ transaction_count }}</strong></article>
+  </div>
+  <div class="quick-actions">
+    <a href="{{ url_for('deposit') }}">Deposit</a><a href="{{ url_for('withdraw') }}">Withdraw</a>
+    <a href="{{ url_for('transfer') }}">Transfer</a><a href="{{ url_for('upi_pay') }}">UPI Pay</a>
+    <a href="{{ url_for('bills') }}">Bill Pay</a><a href="{{ url_for('bills') }}">Recharge</a>
+  </div>
+  <div class="chart-grid">
+    <article class="panel"><h3>Monthly Spending - 12 Months</h3><canvas id="monthlyChart"></canvas></article>
+    <article class="panel"><h3>Monthly Spending - 6 Months</h3><canvas id="sixMonthChart"></canvas></article>
+  </div>
+  <div class="chart-grid">
+    <article class="panel"><h3>Category Pie - 2026</h3><canvas id="categoryChart"></canvas></article>
+    <article class="panel"><div class="panel-head"><h3>Mini Statement</h3><a href="{{ url_for('transactions') }}">View all</a></div>
+      <div id="live-feed">{% for txn in mini %}{% include "_transaction_row.html" %}{% endfor %}</div>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Virtual Card | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Secure payments</p><h1>Virtual Debit Card</h1></div></header>
+<div class="form-layout">
+  <div class="debit-card">
+    <div class="card-top"><strong>TRUST VAULT</strong><span>debit</span></div>
+    <div class="chip"></div>
+    <h2>{{ user.card_number }}</h2>
+    <div class="card-bottom"><div><small>CARD HOLDER</small><strong>{{ user.name }}</strong></div><div><small>VALID THRU</small><strong>12/30</strong></div></div>
+  </div>
+  <form class="panel form-card" method="post">
+    {% if message %}<div class="alert">{{ message }}</div>{% endif %}
+    <input type="hidden" name="action" value="toggle">
+    <button class="btn {% if user.card_status=='Active' %}danger{% else %}primary{% endif %}" type="submit">{{ 'Block Card' if user.card_status=='Active' else 'Unblock Card' }}</button>
+  </form>
+  <form class="panel form-card" method="post">
+    <input type="hidden" name="action" value="pin">
+    <h3>Change PIN</h3>
+    <label>Login Password<input type="password" name="password" required></label>
+    <label>New 4-Digit PIN<input name="pin" maxlength="4" pattern="[0-9]{4}" required></label>
+    <button class="btn primary" type="submit">Change PIN</button>
+  </form>
+</div>
+{% endblock %}

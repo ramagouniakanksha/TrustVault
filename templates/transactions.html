@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Transactions | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Account activity</p><h1>Transactions</h1></div><a class="btn secondary" href="{{ url_for('statement_pdf') }}">Download PDF</a></header>
+<section class="panel transaction-page">
+  <form class="filter-bar" method="get">
+    <input name="search" value="{{ filters.search }}" placeholder="Search transaction...">
+    <select name="type"><option value="">All Types</option>{% for t in ['Deposit','Withdraw','Transfer','UPI','Bill Pay','Recharge'] %}<option {% if filters.type==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    <input type="date" name="date" value="{{ filters.date }}">
+    <select name="year"><option value="">All Years</option><option value="2026" {% if filters.year=='2026' %}selected{% endif %}>2026</option></select>
+    <button class="btn primary" type="submit">Filter</button>
+  </form>
+  <div id="full-feed">
+    {% for txn in transactions %}
+    <div class="txn-table-row">
+      <div><strong>{{ txn.type }}</strong><small>{{ txn.txn_id }}</small></div>
+      <div><strong>{{ txn.from_name or '-' }}</strong><small>{{ txn.from_account or '-' }} → {{ txn.to_account or '-' }}</small></div>
+      <div><strong>{{ txn.note or txn.category or '-' }}</strong><small>{{ txn.date }} {{ txn.time }}</small></div>
+      <div class="txn-amount {% if txn.type=='Deposit' %}credit{% else %}debit{% endif %}">
+        {% if txn.type=='Deposit' %}+{% else %}-{% endif %}₹{{ "{:,.2f}".format(txn.amount) }}<small>Bal ₹{{ "{:,.2f}".format(txn.balance_after) }}</small>
+      </div>
+      <span class="status success">{{ txn.status }}</span>
+    </div>
+    {% else %}<div class="empty-state">No transactions found</div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="txn-row" data-txn-id="{{ txn.txn_id }}">
+  <div class="txn-icon {{ txn.type|lower }}">{{ txn.type[0] }}</div>
+  <div><strong>{{ txn.note or txn.type }}</strong><small>{{ txn.txn_id }} · {{ txn.date }} {{ txn.time }}</small></div>
+  <div class="txn-amount {% if txn.type == 'Deposit' %}credit{% else %}debit{% endif %}">
+    {% if txn.type == 'Deposit' %}+{% else %}-{% endif %}₹{{ "{:,.2f}".format(txn.amount) }}
+    <small>Bal ₹{{ "{:,.2f}".format(txn.balance_after) }}</small>
+  </div>
+</div>

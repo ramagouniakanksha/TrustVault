@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}{{ page_title }} | Trust Vault{% endblock %}
+{% block content %}
+<header class="topbar"><div><p>Payments</p><h1>{{ page_title }}</h1></div></header>
+<div class="form-layout">
+  {% if page_title == 'UPI Payment' %}
+  <form class="panel form-card" method="post">
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+    <label>UPI ID<input name="upi_id" required placeholder="name@trustvault"></label>
+    <label>Amount (₹)<input type="number" name="amount" min="1" step="0.01" required></label>
+    <label>Category<select name="category"><option>Food</option><option>Shopping</option><option>Bills</option><option>Travel</option><option>Rent</option><option>Other</option></select></label>
+    <label>Note<input name="note"></label>
+    <button class="btn primary" type="submit">Pay Now</button>
+  </form>
+  {% else %}
+  <div class="panel form-card">
+    <div class="tabs"><button class="tab active" onclick="showPaymentTab('bill')">Bill Pay</button><button class="tab" onclick="showPaymentTab('recharge')">Recharge</button></div>
+    <form id="bill-form" method="post">
+      {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+      <input type="hidden" name="action" value="Bill Pay">
+      <label>Biller<select name="biller"><option>Electricity</option><option>Water</option><option>Gas</option><option>DTH</option><option>Credit Card</option></select></label>
+      <label>Consumer Number<input name="consumer" required></label>
+      <label>Amount (₹)<input type="number" name="amount" min="1" step="0.01" required></label>
+      <button class="btn primary" type="submit">Pay Bill</button>
+    </form>
+    <form id="recharge-form" method="post" hidden>
+      <input type="hidden" name="action" value="Recharge">
+      <label>Phone Number<input name="phone" required></label>
+      <label>Operator<select name="operator"><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option></select></label>
+      <label>Plan Amount (₹)<input type="number" name="amount" min="1" step="0.01" required></label>
+      <button class="btn primary" type="submit">Recharge</button>
+    </form>
+  </div>
+  {% endif %}
+  {% if success %}<div class="success-card"><span>✓</span><h2>Payment Successful</h2><p>{{ success.txn_id }}</p><p>₹{{ "{:,.2f}".format(success.amount) }}</p><p>Balance ₹{{ "{:,.2f}".format(success.balance_after) }}</p></div>{% endif %}
+</div>
+{% endblock %}

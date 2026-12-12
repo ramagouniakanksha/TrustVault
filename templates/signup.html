@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Open an Account | Trust Vault{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <form class="auth-card" method="post">
+    <div class="brand auth-brand">M</div>
+    <h1>Open an Account</h1>
+    <p>Create your secure Trust Vault savings account</p>
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+    <label>Full name<input name="name" required></label>
+    <label>Email address<input type="email" name="email" required></label>
+    <label>Phone number<input name="phone" required></label>
+    <label>Password<input type="password" name="password" minlength="6" required></label>
+    <button class="btn primary" type="submit">Create Account</button>
+    <p class="auth-link">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </form>
+</div>
+{% endblock %}
